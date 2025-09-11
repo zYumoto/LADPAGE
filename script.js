@@ -154,6 +154,23 @@ function isValidEmail(email) {
     return re.test(email);
 }
 
+// WhatsApp Menu Toggle
+const whatsappButton = document.querySelector('.whatsapp-float');
+const whatsappContainer = document.querySelector('.whatsapp-container');
+
+// Toggle WhatsApp menu
+whatsappButton.addEventListener('click', (e) => {
+    e.stopPropagation();
+    whatsappContainer.classList.toggle('show-menu');
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+    if (!whatsappContainer.contains(e.target)) {
+        whatsappContainer.classList.remove('show-menu');
+    }
+});
+
 // Carrossel de depoimentos (simples)
 let currentTestimonial = 0;
 const testimonials = document.querySelectorAll('.testimonial');
